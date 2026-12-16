@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.0.2
+
+[compare changes](https://github.com/simone98dm/simone98dm-layer/compare/v1.0.1...v1.0.2)
+
+### 🩹 Fixes
+
+- **deps:** Upgrade dependencies to resolve npm audit vulnerabilities ([fef148e](https://github.com/simone98dm/simone98dm-layer/commit/fef148e))
+
+### ❤️ Contributors
+
+- Simone98dm <simone.dalmas@outlook.it>
+
 ## v1.0.1
 
 [compare changes](https://github.com/simone98dm/simone98dm-layer/compare/v1.0.0...v1.0.1)

@@ -1,6 +1,6 @@
 {
   "name": "@simone98dm/layer",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared Nuxt layer with common components",
   "license": "MIT",
   "type": "module",
