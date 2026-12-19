@@ -11,6 +11,7 @@ export interface TrackerMessages {
 
 export interface ConsentMessages {
   banner: {
+    label: string
     text: string
     accept: string
     reject: string
@@ -37,6 +38,7 @@ export interface ConsentMessages {
 export const consentMessages: Record<ConsentLocale, ConsentMessages> = {
   it: {
     banner: {
+      label: 'Consenso cookie',
       text: 'Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, strumenti di analisi per capire come migliorarlo.',
       accept: 'Accetta',
       reject: 'Rifiuta',
@@ -74,6 +76,7 @@ export const consentMessages: Record<ConsentLocale, ConsentMessages> = {
   },
   en: {
     banner: {
+      label: 'Cookie consent',
       text: 'We use technical cookies to run the site and, only with your consent, analytics tools to understand how to improve it.',
       accept: 'Accept',
       reject: 'Reject',
