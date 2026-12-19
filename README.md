@@ -61,6 +61,15 @@ project:
 }
 ```
 
+### `<BuyMeCoffee>`
+
+"Buy me a pizza" button from buymeacoffee.com (slug `simone98dm`). The script loads on the
+client only; SSR, and visitors whose ad blocker drops the script, get a plain link to the profile.
+
+```vue
+<BuyMeCoffee />
+```
+
 ## Development
 
 ```bash
