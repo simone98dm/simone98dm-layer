@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { consentTrackers, domainCandidates, planConsent } from '../../layers/analytics/app/utils/consentTrackers'
+import { consentTrackers, domainCandidates, loadedTrackers, planConsent } from '../../layers/analytics/app/utils/consentTrackers'
 import type { ConsentAppConfig } from '../../layers/analytics/app/utils/consentApps'
 
 interface FakeElement { id: string, src: string, async: boolean, text: string }
@@ -95,5 +95,14 @@ describe('planConsent', () => {
   it('reloads when a tracker already loaded on this page is revoked', () => {
     expect(planConsent(ids, { ga4: false, hotjar: false }, new Set(['ga4'] as const)))
       .toEqual({ load: [], clear: ['ga4', 'hotjar'], reload: true })
+  })
+})
+
+describe('loadedTrackers', () => {
+  it('reads injected trackers from the document, so a remounted manager still sees them', () => {
+    const { doc } = fakeDocument()
+    consentTrackers.ga4.load({ privacyPolicyUrl: '/p', consentVersion: 1, trackers: { ga4: { measurementId: 'G-TEST' } } }, doc)
+
+    expect([...loadedTrackers(['ga4', 'hotjar'], doc)]).toEqual(['ga4'])
   })
 })

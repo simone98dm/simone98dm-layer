@@ -97,3 +97,8 @@ export function planConsent(
   const clear = trackerIds.filter(id => choices?.[id] !== true)
   return { load, clear, reload: clear.some(id => loaded.has(id)) }
 }
+
+/** Trackers already injected in this page. Read from the DOM so it survives component remounts. */
+export function loadedTrackers(trackerIds: readonly TrackerId[], doc: Document = document): Set<TrackerId> {
+  return new Set(trackerIds.filter(id => doc.getElementById(scriptId(id)) !== null))
+}

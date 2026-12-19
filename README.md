@@ -99,6 +99,11 @@ weight, closing the banner rejects, every switch is off by default. Lives in the
 
 An unknown `app` renders nothing and logs the registered names with `console.error`.
 
+Mount it once, in `app.vue` (not in a page or layout that can unmount), so the choice is always
+saved. It needs server-side rendering: on prerendered or cached pages (`nuxt generate`, `swr`/`isr`
+route rules) the server cannot read the consent cookie, so the banner briefly appears for visitors
+who already chose.
+
 **Reopen the preferences** (the Garante requires a permanent way to change the choice), e.g. from
 the footer:
 
