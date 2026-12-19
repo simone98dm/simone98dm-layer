@@ -19,4 +19,10 @@ describe('layer', async () => {
 
     expect(html).toContain('custom content')
   })
+
+  it('server-renders BuyMeCoffee with the fallback link until the widget loads', async () => {
+    const html = await $fetch('/')
+
+    expect(html).toContain('href="https://buymeacoffee.com/simone98dm"')
+  })
 })

@@ -1,0 +1,56 @@
+// Default theme. Every value can be overridden by a site via --consent-* custom
+// properties (see _consent-theme.scss); defaults live in var() fallbacks so
+// overrides work from any selector, :root included.
+$bg: var(--consent-bg, #ffffff);
+$fg: var(--consent-fg, #1d1d1f);
+$muted: var(--consent-muted, #5f6368);
+$primary: var(--consent-primary, #1d1d1f);
+$primary-fg: var(--consent-primary-fg, #ffffff);
+$border: var(--consent-border, #d9d9de);
+$radius: var(--consent-radius, 12px);
+$font: var(--consent-font, inherit);
+$shadow: var(--consent-shadow, 0 8px 32px rgb(0 0 0 / 16%));
+$z-index: var(--consent-z-index, 1000);
+$backdrop: var(--consent-backdrop, rgb(0 0 0 / 50%));
+
+@mixin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid $primary;
+  border-radius: $radius;
+  background: $primary;
+  color: $primary-fg;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+@mixin link-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}

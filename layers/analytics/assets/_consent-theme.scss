@@ -1,0 +1,19 @@
+// Theme the consent banner and modal from a site's own design system:
+//
+//   @use '@simone98dm/layer/consent-theme' as consent;
+//   :root { @include consent.theme((primary: $brand-primary, radius: $radius-md)); }
+//
+// Any omitted token keeps its default (see _consent-tokens.scss).
+@use 'sass:list';
+@use 'sass:map';
+
+$tokens: (bg, fg, muted, primary, primary-fg, border, radius, font, shadow, z-index, backdrop);
+
+@mixin theme($values) {
+  @each $key, $value in $values {
+    @if not list.index($tokens, $key) {
+      @error 'consent.theme: unknown token "#{$key}". Valid tokens: #{$tokens}';
+    }
+    --consent-#{$key}: #{$value};
+  }
+}

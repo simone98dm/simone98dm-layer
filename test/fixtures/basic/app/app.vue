@@ -1,6 +1,3 @@
 <template>
-  <div>
-    <AppFooter />
-    <AppFooter>custom content</AppFooter>
-  </div>
+  <NuxtPage />
 </template>
