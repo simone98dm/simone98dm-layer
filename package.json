@@ -7,6 +7,7 @@
   "main": "./nuxt.config.ts",
   "exports": {
     ".": "./nuxt.config.ts",
+    "./consent-theme": "./layers/analytics/assets/_consent-theme.scss",
     "./app/*": "./app/*"
   },
   "files": [
