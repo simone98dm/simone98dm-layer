@@ -77,3 +77,23 @@ export function deleteTrackerCookies(patterns: RegExp[], doc: Document = documen
       doc.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`
   }
 }
+
+export interface ConsentPlan {
+  load: TrackerId[]
+  clear: TrackerId[]
+  reload: boolean
+}
+
+/**
+ * What to do for the current choices. Cookies of non-consented trackers are cleared on every
+ * run, not only on revocation: a script still running while the page unloads can rewrite them.
+ */
+export function planConsent(
+  trackerIds: readonly TrackerId[],
+  choices: Partial<Record<TrackerId, boolean>> | undefined,
+  loaded: ReadonlySet<TrackerId>,
+): ConsentPlan {
+  const load = trackerIds.filter(id => choices?.[id] === true)
+  const clear = trackerIds.filter(id => choices?.[id] !== true)
+  return { load, clear, reload: clear.some(id => loaded.has(id)) }
+}

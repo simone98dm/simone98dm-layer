@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { consentTrackers, domainCandidates } from '../../layers/analytics/app/utils/consentTrackers'
+import { consentTrackers, domainCandidates, planConsent } from '../../layers/analytics/app/utils/consentTrackers'
 import type { ConsentAppConfig } from '../../layers/analytics/app/utils/consentApps'
 
 interface FakeElement { id: string, src: string, async: boolean, text: string }
@@ -76,5 +76,24 @@ describe('tracker loading', () => {
 
     expect(appended[0]!.id).toBe('consent-tracker-hotjar')
     expect(appended[0]!.src).toBe('https://static.hotjar.com/c/hotjar-42.js?sv=6')
+  })
+})
+
+describe('planConsent', () => {
+  const ids: ('ga4' | 'hotjar')[] = ['ga4', 'hotjar']
+
+  it('loads accepted trackers and clears cookies of the others', () => {
+    expect(planConsent(ids, { ga4: true, hotjar: false }, new Set()))
+      .toEqual({ load: ['ga4'], clear: ['hotjar'], reload: false })
+  })
+
+  it('clears every tracker when there is no consent yet', () => {
+    expect(planConsent(ids, undefined, new Set()))
+      .toEqual({ load: [], clear: ['ga4', 'hotjar'], reload: false })
+  })
+
+  it('reloads when a tracker already loaded on this page is revoked', () => {
+    expect(planConsent(ids, { ga4: false, hotjar: false }, new Set(['ga4'] as const)))
+      .toEqual({ load: [], clear: ['ga4', 'hotjar'], reload: true })
   })
 })

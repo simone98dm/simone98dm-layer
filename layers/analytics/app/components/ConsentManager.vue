@@ -5,7 +5,7 @@ import { consentMessages } from '../utils/consentMessages'
 import type { ConsentLocale } from '../utils/consentMessages'
 import { CONSENT_MAX_AGE_SECONDS, consentCookieName } from '../utils/consentRecord'
 import type { ConsentRecord } from '../utils/consentRecord'
-import { consentTrackers, deleteTrackerCookies } from '../utils/consentTrackers'
+import { consentTrackers, deleteTrackerCookies, planConsent } from '../utils/consentTrackers'
 
 const props = defineProps<{
   app: string
@@ -39,18 +39,17 @@ const loaded = new Set<TrackerId>()
 function applyConsent(current: ConsentRecord | null): void {
   const appConfig = config.value
   if (!appConfig) return
-  let mustReload = false
-  for (const id of trackerIds.value) {
-    if (current?.choices[id]) {
-      consentTrackers[id].load(appConfig)
-      loaded.add(id)
-    }
-    else if (loaded.has(id)) {
-      deleteTrackerCookies(consentTrackers[id].cookiePatterns)
-      mustReload = true
-    }
+  const plan = planConsent(trackerIds.value, current?.choices, loaded)
+  for (const id of plan.clear)
+    deleteTrackerCookies(consentTrackers[id].cookiePatterns)
+  if (plan.reload) {
+    window.location.reload()
+    return
   }
-  if (mustReload) window.location.reload()
+  for (const id of plan.load) {
+    consentTrackers[id].load(appConfig)
+    loaded.add(id)
+  }
 }
 
 onMounted(() => {
@@ -70,6 +69,17 @@ onMounted(() => {
       @accept="consent.acceptAll"
       @reject="consent.rejectAll"
       @customize="consent.openPreferences"
+    />
+    <ConsentModal
+      :open="consent.isPreferencesOpen.value"
+      :tracker-ids="trackerIds"
+      :initial-choices="record?.choices ?? {}"
+      :messages="messages"
+      :privacy-policy-url="config.privacyPolicyUrl"
+      @save="consent.save"
+      @accept-all="consent.acceptAll"
+      @reject-all="consent.rejectAll"
+      @close="consent.closePreferences"
     />
   </div>
 </template>

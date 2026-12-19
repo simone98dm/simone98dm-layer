@@ -39,4 +39,19 @@ describe('ConsentManager', async () => {
 
     expect(html).not.toContain('consent-banner')
   })
+
+  it('server-renders the closed preferences dialog with switches off by default', async () => {
+    const html = await $fetch('/')
+    const dialog = html.match(/<dialog class="consent-modal"[\s\S]*?<\/dialog>/)?.[0] ?? ''
+    const input = (id: string) => dialog.match(new RegExp(`<input[^>]*id="consent-${id}"[^>]*>`))?.[0] ?? ''
+
+    expect(dialog).not.toBe('')
+    expect(dialog).not.toMatch(/<dialog[^>]*\sopen/)
+    expect(input('necessary')).toMatch(/checked/)
+    expect(input('necessary')).toMatch(/disabled/)
+    for (const id of ['ga4', 'hotjar']) {
+      expect(input(id)).toMatch(/role="switch"/)
+      expect(input(id)).not.toMatch(/checked/)
+    }
+  })
 })
