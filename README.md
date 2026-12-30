@@ -61,6 +61,89 @@ project:
 }
 ```
 
+### `<BuyMeCoffee>`
+
+"Buy me a pizza" button from buymeacoffee.com (slug `simone98dm`). The script loads on the
+client only; SSR, and visitors whose ad blocker drops the script, get a plain link to the profile.
+
+```vue
+<BuyMeCoffee />
+```
+
+### `<ConsentManager>`
+
+Cookie banner + preferences modal for Google Analytics 4 and Hotjar, compliant with the Italian
+Garante guidelines: no tracker script loads before consent, "Accept" and "Reject" have equal
+weight, closing the banner rejects, every switch is off by default. Lives in the
+`layers/analytics` sub-layer, included automatically.
+
+```vue
+<!-- app.vue -->
+<ConsentManager app="my-site" />
+<ConsentManager app="my-site" locale="en" />  <!-- 'it' (default) or 'en' -->
+```
+
+**Register the app** in `layers/analytics/app/utils/consentApps.ts`:
+
+```ts
+'my-site': {
+  privacyPolicyUrl: '/privacy',
+  defaultLocale: 'it',
+  consentVersion: 1, // bump when trackers change: everyone is asked again
+  trackers: {
+    ga4: { measurementId: 'G-XXXXXXX' },
+    hotjar: { siteId: 1234567 },
+  },
+},
+```
+
+An unknown `app` renders nothing and logs the registered names with `console.error`.
+
+Mount it once, in `app.vue` (not in a page or layout that can unmount), so the choice is always
+saved. It needs server-side rendering: on prerendered or cached pages (`nuxt generate`, `swr`/`isr`
+route rules) the server cannot read the consent cookie, so the banner briefly appears for visitors
+who already chose.
+
+**Reopen the preferences** (the Garante requires a permanent way to change the choice), e.g. from
+the footer:
+
+```vue
+<script setup lang="ts">
+const { openPreferences } = useConsent()
+</script>
+
+<template>
+  <button type="button" @click="openPreferences">Preferenze cookie</button>
+</template>
+```
+
+`useConsent()` also exposes `hasConsent('ga4')`, `acceptAll()`, `rejectAll()` and `save(choices)`.
+
+The choice is stored for 6 months in the `sdm_consent_<app>` cookie, readable server-side, so the
+banner never flashes. Revoking a tracker deletes its cookies and reloads the page.
+
+**Theme** from the site's own SCSS design system. Unset tokens keep the default theme, an unknown
+token fails the build:
+
+```scss
+@use '@simone98dm/layer/consent-theme' as consent;
+
+:root {
+  @include consent.theme((
+    primary: $brand-primary,
+    primary-fg: $white,
+    radius: $radius-md,
+    font: $font-body,
+  ));
+}
+```
+
+Tokens: `bg`, `fg`, `muted`, `primary`, `primary-fg`, `border`, `radius`, `font`, `shadow`,
+`z-index`, `backdrop`. Plain CSS works too: `--consent-primary: #c00;`.
+
+Sites with a Content-Security-Policy must allow `https://www.googletagmanager.com`,
+`https://*.google-analytics.com`, `https://*.hotjar.com` and `https://*.hotjar.io`.
+
 ## Development
 
 ```bash
