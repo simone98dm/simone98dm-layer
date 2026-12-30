@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.1.0
+
+[compare changes](https://github.com/simone98dm/simone98dm-layer/compare/v1.0.2...v1.1.0)
+
+### 🚀 Enhancements
+
+- Add consent manager sub-layer and BuyMeCoffee component ([#3](https://github.com/simone98dm/simone98dm-layer/pull/3))
+
+### ❤️ Contributors
+
+- Simone <simone.dalmas@outlook.it>
+
 ## v1.0.2
 
 [compare changes](https://github.com/simone98dm/simone98dm-layer/compare/v1.0.1...v1.0.2)
